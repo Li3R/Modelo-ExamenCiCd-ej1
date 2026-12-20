@@ -1,0 +1,30 @@
+name: examen-workflow
+
+on:
+  push:
+    branches:
+      nueva-caracteristica
+
+jobs:
+  unit-testing:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Setup python 3.13
+      uses: actions/setup-python@v7
+      with:
+       python-version: '3.13'
+      
+    - name: Install Packages
+      run: pip install pytest
+      
+    - name: Run tests
+      run: pytest test.py
+
+    - name: Build Docker IMG
+      uses: docker/build-push-action@v7
+      with:
+        push: false
